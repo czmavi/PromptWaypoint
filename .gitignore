@@ -1,5 +1,7 @@
 node_modules/
 
+**/.DS_Store
+
 # Apple signing and APNs secrets belong in external secret storage.
 *.p8
 *.p12

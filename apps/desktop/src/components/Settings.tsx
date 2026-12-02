@@ -16,6 +16,7 @@ export function Settings({ controller: c }: { controller: DesktopController }) {
   const [error, setError] = useState("");
   const [prefs, setPrefs] = useState(c.preferences);
   const [auto, setAuto] = useState(false);
+  const [startingAgent, setStartingAgent] = useState(false);
   const [configDirectory, setConfigDirectory] = useState("");
   const [choosingDirectory, setChoosingDirectory] = useState(false);
   useEffect(() => {
@@ -197,48 +198,70 @@ export function Settings({ controller: c }: { controller: DesktopController }) {
       <section>
         <h2>Local Agent & Server</h2>
         {native && (
-          <div class="setting-row">
-            <div>
-              <strong>Local Agent</strong>
-              <small>
-                Run coding tasks on this Mac. Closing the window keeps the agent
-                running; quitting the app stops it.
-              </small>
-            </div>
-            <button
-              type="button"
-              disabled={c.agentOnline}
-              onClick={() =>
-                void perform(async () => {
-                  await startLocalAgent();
-                  const next = {
-                    ...prefs,
-                    agentUrl: "http://127.0.0.1:7431",
-                    autoStartLocalAgent: true,
-                  };
-                  setPrefs(next);
-                  c.persistence.savePreferences(next);
-                  await reconnect(c);
-                })}
-            >
-              {c.agentOnline ? "Agent connected" : "Start Local Agent"}
-            </button>
-            <label class="check-label">
-              <input
-                type="checkbox"
-                checked={prefs.autoStartLocalAgent}
-                onChange={(ev) => {
-                  const next = {
-                    ...prefs,
-                    autoStartLocalAgent: ev.currentTarget.checked,
-                  };
-                  setPrefs(next);
-                  c.preferences = next;
-                  c.persistence.savePreferences(next);
+          <>
+            <div class="setting-row">
+              <div>
+                <strong>Local Agent</strong>
+                <small>
+                  Run coding tasks on this Mac. Closing the window keeps the
+                  agent running; quitting the app stops it.
+                </small>
+              </div>
+              <button
+                type="button"
+                disabled={c.agentOnline || startingAgent}
+                onClick={async () => {
+                  setStartingAgent(true);
+                  await perform(async () => {
+                    await startLocalAgent();
+                    const next = {
+                      ...c.persistence.preferences(),
+                      agentUrl: "http://127.0.0.1:7431",
+                    };
+                    c.persistence.savePreferences(next);
+                    setPrefs((current) => ({
+                      ...current,
+                      agentUrl: next.agentUrl,
+                    }));
+                    await reconnect(c);
+                  });
+                  setStartingAgent(false);
                 }}
-              />Start agent when Prompt Waypoint opens
-            </label>
-          </div>
+              >
+                {startingAgent
+                  ? "Starting Local Agent…"
+                  : c.agentOnline
+                  ? "Agent connected"
+                  : "Start Local Agent"}
+              </button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label class="check-label">
+                  <input
+                    type="checkbox"
+                    checked={prefs.autoStartLocalAgent}
+                    onChange={(ev) => {
+                      const autoStartLocalAgent = ev.currentTarget.checked;
+                      const next = {
+                        ...c.persistence.preferences(),
+                        autoStartLocalAgent,
+                      };
+                      c.persistence.savePreferences(next);
+                      c.preferences = next;
+                      setPrefs((current) => ({
+                        ...current,
+                        autoStartLocalAgent,
+                      }));
+                    }}
+                  />Always start Local Agent when Prompt Waypoint opens
+                </label>
+                <small>
+                  Saved automatically. Applies the next time you open the app.
+                </small>
+              </div>
+            </div>
+          </>
         )}
         <form
           onSubmit={(ev) => {

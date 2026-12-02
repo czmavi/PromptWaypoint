@@ -1,11 +1,12 @@
 # Prompt Waypoint Desktop
 
 Task-first local control UI built with Tauri 2, Preact, TypeScript, Tailwind CSS
-and Deno. The direct macOS download includes the Local Agent. Start it once in
-**Settings → Local Agent & Server → Start Local Agent**; later launches can
-start it automatically. Codex CLI / Claude Code still needs to be installed and
-signed in. See [macOS distribution](DISTRIBUTION.md) for installation and signed
-updates.
+and Deno. The direct macOS download includes the Local Agent. Start it in
+**Settings → Local Agent & Server → Start Local Agent**. Enable **Always start
+Local Agent when Prompt Waypoint opens** to start it automatically on every app
+launch; this choice is saved immediately. Codex CLI / Claude Code still needs to
+be installed and signed in. See [macOS distribution](DISTRIBUTION.md) for
+installation and signed updates.
 
 ## Development
 

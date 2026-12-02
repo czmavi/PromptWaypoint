@@ -11,10 +11,12 @@ separate. The app bundle ID remains `com.caretsix.aiproductmanager`.
 2. Drag **Prompt Waypoint** to **Applications**, eject the disk image, then open
    it from Applications. The universal app supports Apple Silicon and Intel on
    macOS 13.3+.
-3. In **Settings → Local Agent & Server**, choose **Start Local Agent** once.
-   This also enables starting the agent whenever the app opens. No Deno
-   installation or terminal command is needed. Codex CLI / Claude Code must
-   still be installed and authenticated with their own tools.
+3. In **Settings → Local Agent & Server**, choose **Start Local Agent** to run
+   it now. Enable **Always start Local Agent when Prompt Waypoint opens** to
+   start it on every subsequent app launch. This choice is saved immediately;
+   starting the agent manually does not change it. No Deno installation or
+   terminal command is needed. Codex CLI / Claude Code must still be installed
+   and authenticated with their own tools.
 4. Choose project folders and add discovered provider profiles in Settings.
    Enable **Launch at login** if desired.
 
